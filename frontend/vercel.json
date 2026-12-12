@@ -1,5 +1,5 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "http://IP-EC2-KALIAN/api/:path*" }
+    { "source": "/api/:path*", "destination": "http://13.250.10.20/api/:path*" }
   ]
 }
