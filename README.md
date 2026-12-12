@@ -1,4 +1,4 @@
-# Perpustakaan Kampus (Flask + HTML/JS, tanpa database)
+# Perpustakaan Kampus (Flask + HTML/JS, tanpa database).
 
 Sistem peminjaman buku perpustakaan kampus. Frontend dan backend terpisah dan berkomunikasi lewat **HTTP (fetch + JSON)**.
 
