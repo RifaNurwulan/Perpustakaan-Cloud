@@ -1,5 +1,5 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "http://GANTI-DENGAN-IP-PUBLIK-EC2/api/:path*" }
+    { "source": "/api/:path*", "destination": "http://IP-EC2-KALIAN/api/:path*" }
   ]
 }
