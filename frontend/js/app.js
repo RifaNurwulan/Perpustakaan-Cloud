@@ -57,7 +57,7 @@
   function shell(active, content) {
     const tabs = [["dashboard", "Dashboard"], ["books", "Buku"]];
     if (isAdmin()) tabs.push(["members", "Anggota"]);
-    tabs.push(["loans", "Pinjaman"]);
+    tabs.push(["loans", "Pinjaman"], ["profil", "Profil Tim"]);
     return `<header class="topbar"><div class="topbar-row">
         <h1 class="brand">Perpustakaan Kampus</h1>
         <div class="user"><div class="user-name">${esc(user.name)}<small>${isAdmin() ? "Pustakawan" : "Anggota"}</small></div>
@@ -75,7 +75,8 @@
         <label class="check"><input type="checkbox" name="remember"> Ingat saya</label>
         <button class="btn btn-block" type="submit">MASUK</button>
       </form>
-      <p class="switch">Belum punya akun? <a href="#/register">Daftar di sini</a></p></div></div>`;
+      <p class="switch">Belum punya akun? <a href="#/register">Daftar di sini</a></p>
+      <p class="switch"><a href="#/profil">Profil anggota kelompok</a></p></div></div>`;
 
   const viewRegister = () => `<div class="auth-page"><div class="auth-card">
       <div class="logo">${icon.book}</div><h1 class="brand">Daftar Anggota</h1><p class="sub">Buat akun untuk meminjam buku</p>
@@ -156,10 +157,28 @@
       <section class="panel"><div class="toolbar"><h2 style="margin:0">${isAdmin() ? "Semua pinjaman" : "Pinjaman saya"}</h2>${searchBar("Cari anggota atau buku")}</div><div id="slot">${loansTable()}</div></section>`);
   }
 
+  /* ---------- Profil Tim (halaman publik, tanpa login) ---------- */
+  // GANTI dengan data anggota kelompok (nama, NIM, peran, kontribusi)
+  const TEAM = [
+    { nama: "Nama Anggota 1", nim: "1301220001", peran: "Front-end", kontribusi: "Halaman dan antarmuka" },
+    { nama: "Nama Anggota 2", nim: "1301220002", peran: "Back-end", kontribusi: "REST API Flask" },
+    { nama: "Nama Anggota 3", nim: "1301220003", peran: "Deployment", kontribusi: "AWS EC2 dan Vercel" },
+    { nama: "Nama Anggota 4", nim: "1301220004", peran: "Dokumentasi", kontribusi: "Laporan dan pengujian" },
+  ];
+  const viewProfil = () => `<header class="topbar"><div class="topbar-row">
+      <h1 class="brand">Perpustakaan Kampus</h1>
+      <a class="btn btn-light btn-sm" href="${token ? "#/dashboard" : "#/login"}">${token ? "Ke aplikasi" : "Masuk"}</a></div></header>
+    <main class="container"><section class="panel"><h2>Profil Anggota Kelompok</h2>
+      <p class="sub">Komputasi Awan dan Terdistribusi, Universitas Telkom</p>
+      <div class="team">${TEAM.map((m) => `<article class="member"><div class="avatar" aria-hidden="true">${esc(m.nama.split(" ").map((w) => w[0]).slice(0, 2).join(""))}</div>
+        <h3>${esc(m.nama)}</h3><div class="mono">${esc(m.nim)}</div><span class="role">${esc(m.peran)}</span><p>${esc(m.kontribusi)}</p></article>`).join("")}</div>
+    </section></main>`;
+
   /* ---------- Router ---------- */
   const routes = { login: viewLogin, register: viewRegister, dashboard: viewDashboard, books: viewBooks, members: viewMembers, loans: viewLoans };
   async function router() {
     const name = location.hash.replace(/^#\//, "") || "";
+    if (name === "profil") { view = name; $("#app").innerHTML = viewProfil(); return; }
     const isPublic = name === "login" || name === "register";
     if (!token && !isPublic) { location.hash = "#/login"; return; }
     try {
